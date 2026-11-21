@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model ImportRun {
+  id String @id @default(cuid())
+  fingerprint String @unique
+  createdAt DateTime @default(now())
+  statsJson String @db.LongText
+  filesJson String @db.LongText
+  status String @default("pending") @db.VarChar(20)
+  importedById String
+  importedBy User @relation("Importer", fields: [importedById], references: [id])
+  reviewedById String?
+  reviewedBy User? @relation("Reviewer", fields: [reviewedById], references: [id])
+  reviewedAt DateTime?
+  reviewNote String? @db.Text
+  replacesId String?
+  replaces ImportRun? @relation("Corrections", fields: [replacesId], references: [id])
+  corrections ImportRun[] @relation("Corrections")
+  sourceReviews SourceReview[]
+  reservations Reservation[]
+  housekeeping Housekeeping[]
+  charges Charge[]
+  issues ImportIssue[]
+}
+
+model Room {
+  id String @id
+  type String
+  reservations Reservation[]
+  housekeeping Housekeeping[]
+}
+
+model Reservation {
+  id String @id @default(cuid())
+  runId String
+  sourceId String
+  guestId String
+  guestName String
+  roomId String
+  checkIn String
+  checkOut String
+  status String
+  run ImportRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  room Room @relation(fields: [roomId], references: [id])
+  charges Charge[]
+  @@unique([runId, sourceId])
+}
+
+model Housekeeping {
+  id String @id @default(cuid())
+  runId String
+  sourceId String
+  roomId String
+  status String
+  updatedAt String
+  run ImportRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  room Room @relation(fields: [roomId], references: [id])
+  @@unique([runId, sourceId])
+}
+
+model Charge {
+  id String @id @default(cuid())
+  runId String
+  sourceId String
+  reservationSourceId String
+  amountCentavos Int
+  postedAt String
+  outlet String
+  run ImportRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  reservation Reservation @relation(fields: [runId, reservationSourceId], references: [runId, sourceId], onDelete: Cascade)
+  @@unique([runId, sourceId])
+}
+
+model ImportIssue {
+  id String @id @default(cuid())
+  runId String
+  source String
+  rowNumber Int
+  kind String
+  reason String @db.Text
+  rawJson String @db.LongText
+  run ImportRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  @@index([runId, source])
+}
+
+model User {
+  id String @id @default(cuid())
+  email String @unique @db.VarChar(160)
+  name String
+  role String @db.VarChar(24)
+  passwordHash String
+  active Boolean @default(true)
+  emailVerified Boolean @default(false)
+  verificationTokenHash String? @unique @db.VarChar(64)
+  verificationExpiresAt DateTime?
+  sessions Session[]
+  imports ImportRun[] @relation("Importer")
+  reviews ImportRun[] @relation("Reviewer")
+  ownedSources SourcePolicy[]
+  sourceReviews SourceReview[]
+  auditEvents AuditEvent[]
+}
+
+model Session {
+  id String @id @default(cuid())
+  tokenHash String @unique @db.VarChar(64)
+  csrfToken String @db.VarChar(64)
+  expiresAt DateTime
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+model SourcePolicy {
+  source String @id @db.VarChar(30)
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id])
+  classification String @db.VarChar(30)
+  description String @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+model SourceReview {
+  id String @id @default(cuid())
+  runId String
+  run ImportRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  source String @db.VarChar(30)
+  decision String @db.VarChar(30)
+  note String @db.Text
+  reviewerId String
+  reviewer User @relation(fields: [reviewerId], references: [id])
+  createdAt DateTime @default(now())
+  @@unique([runId, source])
+}
+
+model AuditEvent {
+  id String @id @default(cuid())
+  createdAt DateTime @default(now())
+  actorId String?
+  actor User? @relation(fields: [actorId], references: [id])
+  action String @db.VarChar(80)
+  target String @db.VarChar(191)
+  detail String @db.Text
+  @@index([createdAt])
+}

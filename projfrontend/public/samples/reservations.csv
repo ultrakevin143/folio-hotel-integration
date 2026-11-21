@@ -1,0 +1,9 @@
+reservation_id,guest_id,guest_name,room_id,check_in,check_out,status
+RES-001,G-001,Kevin C Mercado,101,2026-10-19,2026-10-22,checked_in
+RES-002,G-002,Benedict Mequiabas,102,2026-10-20,2026-10-23,confirmed
+RES-003,G-003,Japhet Paler,104,2026-10-18,2026-10-21,checked_in
+RES-004,G-004,John Hernan Licami,107,2026-10-17,2026-10-19,checked_out
+RES-005,G-005,Elena Ramos,108,2026-10-22,2026-10-25,confirmed
+RES-006,G-006,Sofia Tan,110,2026-10-20,2026-10-22,cancelled
+RES-007,G-007,Andres Lim,999,2026-10-20,2026-10-23,confirmed
+RES-001,G-001,Kevin C Mercado,101,2026-10-19,2026-10-22,checked_in

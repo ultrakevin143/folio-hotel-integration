@@ -1,0 +1,26 @@
+node_modules/
+.local/
+.folio/
+Folio_Account_Credentials.txt
+.next/
+.next-test/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+projbackend/data/*.db*
+projbackend/src/generated/
+coverage/
+test-results/
+playwright-report/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+
+# Local bundled database is not source code
+mysql-*-winx64.zip
+
+# Personal presentation artifacts are not needed for cloud deployment
+Folio_Presentation_Script.txt
+Folio_Software_Requirements_Specification.docx

@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: folio-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run db:generate --workspace=@folio/api && npm run build --workspace=@folio/api
+    startCommand: npm run db:deploy --workspace=@folio/api && npm run start --workspace=@folio/api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.2
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: FOLIO_REMOTE_MYSQL_TLS
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+  - type: web
+    name: folio-web
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build --workspace=@folio/web
+    startCommand: npm run start --workspace=@folio/web
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.2
+      - key: NODE_ENV
+        value: production
+      - key: API_ORIGIN
+        sync: false

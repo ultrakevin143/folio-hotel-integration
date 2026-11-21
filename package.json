@@ -1,0 +1,32 @@
+{
+  "name": "folio-hotel-integration",
+  "private": true,
+  "workspaces": [
+    "projbackend",
+    "projfrontend"
+  ],
+  "scripts": {
+    "setup": "npm run db:generate && npm run db:deploy && npm run db:seed",
+    "db:generate": "npm run db:generate --workspace=@folio/api",
+    "db:deploy": "npm run db:deploy --workspace=@folio/api",
+    "db:studio": "node scripts/studio.mjs",
+    "db:seed": "npm run db:seed --workspace=@folio/api",
+    "db:migrate-legacy": "npm run db:migrate-legacy --workspace=@folio/api",
+    "dev": "concurrently -k -n api,web -c green,blue \"npm run dev --workspace=@folio/api\" \"npm run dev --workspace=@folio/web\"",
+    "build": "npm run build --workspace=@folio/api && npm run build --workspace=@folio/web",
+    "start": "concurrently -k -n api,web \"npm run start --workspace=@folio/api\" \"npm run start --workspace=@folio/web\"",
+    "test": "npm run test --workspace=@folio/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:unit": "npm run test:unit --workspace=@folio/api",
+    "test:integration": "npm run test:integration --workspace=@folio/api",
+    "dev:backend": "npm run dev --prefix projbackend",
+    "dev:frontend": "npm run dev --prefix projfrontend"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

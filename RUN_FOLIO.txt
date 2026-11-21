@@ -1,0 +1,24 @@
+FOLIO - RUN THIS PROJECT
+
+First run, or after restarting the computer
+Open PowerShell in this folder and run:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Start-Folio-Local.ps1 -PrepareOnly
+
+This prepares the local MySQL database and project packages. Keep the project in this folder so its database files stay with it.
+
+Start the backend
+Open an IDE terminal in this folder and run:
+
+cd projbackend
+npm run dev
+
+Start the frontend
+Open a second IDE terminal in this folder and run:
+
+cd projfrontend
+npm run dev
+
+Then open http://127.0.0.1:3100. Keep both terminals open while using Folio. Press Ctrl+C in each terminal to stop its server.
+
+For the one-window option, double-click Start-Folio.cmd instead. It prepares the database and starts both servers together.
