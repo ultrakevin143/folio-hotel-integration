@@ -11,6 +11,8 @@ services:
         value: 22.23.2
       - key: NODE_ENV
         value: production
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
       - key: COOKIE_SECURE
         value: "true"
       - key: FOLIO_REMOTE_MYSQL_TLS
@@ -37,6 +39,8 @@ services:
         value: 22.23.2
       - key: NODE_ENV
         value: production
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
       - key: API_ORIGIN
         fromService:
           name: folio-api
