@@ -18,7 +18,10 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: WEB_ORIGIN
-        sync: false
+        fromService:
+          name: folio-web
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
       - key: BREVO_API_KEY
         sync: false
       - key: BREVO_SENDER_EMAIL
@@ -35,4 +38,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: API_ORIGIN
-        sync: false
+        fromService:
+          name: folio-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
