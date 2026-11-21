@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3100",
     "build": "next build",
-    "start": "node ../../scripts/start-web.mjs",
+    "start": "node ../scripts/start-web.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
