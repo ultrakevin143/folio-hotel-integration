@@ -41,6 +41,8 @@ services:
         value: production
       - key: NPM_CONFIG_PRODUCTION
         value: "false"
+      - key: NEXT_PUBLIC_FOLIO_DEPLOYMENT
+        value: Hosted classroom demo
       - key: API_ORIGIN
         fromService:
           name: folio-api

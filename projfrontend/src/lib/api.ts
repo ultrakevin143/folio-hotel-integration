@@ -10,7 +10,12 @@ export async function api<T>(path: string, init?: RequestInit & { skipRedirect?:
   const response = await fetch(path, { cache: "no-store", credentials: "same-origin", ...options, headers });
   if (response.status === 401 && !skipRedirect && window.location.pathname !== "/login") window.location.assign("/login");
   const contentType = response.headers.get("content-type") ?? "";
-  if (!contentType.includes("application/json")) throw new Error("The API is unavailable. Start both applications with npm run dev, then retry.");
+  if (!contentType.includes("application/json")) {
+    const message = process.env.NODE_ENV === "production"
+      ? "The service is waking up or temporarily unavailable. Wait a moment, then try again."
+      : "The API is unavailable. Start both applications with npm run dev, then retry.";
+    throw new Error(message);
+  }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error ?? "The request failed. Please try again.");
   return data;

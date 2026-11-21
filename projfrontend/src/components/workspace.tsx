@@ -49,7 +49,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
       <div className="workspace-body">
         <header className="topbar"><div><span>Workspace</span><CaretRight size={12} /><strong>{currentPage}</strong></div><div className="user-controls"><ThemeToggle /><span>{user.name}</span><span className="status neutral">{user.role.toLowerCase()}</span><button className="icon-button" title="Sign out" aria-label="Sign out" onClick={() => { void logout().catch(() => window.location.assign("/login")); }}><SignOut size={17} /></button></div></header>
         <main id="main" tabIndex={-1}>{children}</main>
-        <footer className="app-footer"><span>Folio / Integration · Quality · Governance</span><span>MySQL · Local classroom workspace</span></footer>
+        <footer className="app-footer"><span>Folio / Integration · Quality · Governance</span><span>{process.env.NEXT_PUBLIC_FOLIO_DEPLOYMENT ? `MySQL-compatible · ${process.env.NEXT_PUBLIC_FOLIO_DEPLOYMENT}` : "MySQL · Local classroom workspace"}</span></footer>
       </div>
     </div>
   </Context.Provider>;
